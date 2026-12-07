@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Greenhouse Tomat - Monitoring IoT</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Mini Greenhouse Penyemaian Tomat</h1>
+      <p class="subtitle">Metode Kendali: <strong>Threshold Tunggal (40%)</strong></p>
+    </div>
+    <div class="status-badges">
+      <span id="conn-badge" class="badge offline">Memeriksa...</span>
+      <span id="sync-badge" class="badge sync">Sinkronisasi: -</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards-grid">
+      <div class="card">
+        <span class="label">Kelembapan Media Tanam</span>
+        <strong id="val-soil" class="value">-- %</strong>
+        <span class="hint">Target aktif pompa: &lt; 40%</span>
+      </div>
+      <div class="card">
+        <span class="label">Suhu Udara (DHT22)</span>
+        <strong id="val-temp" class="value">-- °C</strong>
+        <span class="hint">Pemantauan lingkungan</span>
+      </div>
+      <div class="card">
+        <span class="label">Kelembapan Udara</span>
+        <strong id="val-hum" class="value">-- %</strong>
+        <span class="hint">Pemantauan lingkungan</span>
+      </div>
+      <div class="card">
+        <span class="label">Status Pompa Irigasi</span>
+        <strong id="val-pump" class="value">--</strong>
+        <span class="hint">Menunggu data...</span>
+      </div>
+      <div class="card">
+        <span class="label">Status Sinkronisasi Data</span>
+        <strong id="val-sync-count" class="value">0</strong>
+        <span id="val-sync-detail" class="hint">Total rekaman tersimpan</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Grafik Data Sensor (30 Rekaman Terakhir)</h2>
+      <div class="chart-wrap">
+        <canvas id="sensorChart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Riwayat Penyiraman & Log Terbaru</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No. Urut</th>
+              <th>Waktu (RTC)</th>
+              <th>Kelembapan Tanah</th>
+              <th>Suhu / Udara</th>
+              <th>Status Pompa</th>
+              <th>Sumber Kirim</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="6">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
