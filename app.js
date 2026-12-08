@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://ehgwtskgjuytmizezufr.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVoZ3d0c2tnanV5dG1pemV6dWZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzYyOTEsImV4cCI6MjExMjIxMjI5MX0.c8hVQ2AaMUBDMWkJvm6_3gGiRNw7-JAqb40y9bGqJkE";
+const SUPABASE_ANON_KEY = "TEMPEL_ANON_KEY_EYJ_KAMU_DISINI";
 
 let sensorChart = null;
 
@@ -50,17 +50,25 @@ function updateDashboard(rows) {
   }
 
   const batchCount = rows.filter((r) => r.is_synced_batch).length;
+  const realtimeCount = rows.length - batchCount;
   document.getElementById("val-sync-count").textContent = `${latest.seq_number}`;
   document.getElementById("val-sync-detail").textContent =
-    `No. urut terakhir (${batchCount} pulihan LittleFS di 30 log ini)`;
+    `${batchCount} pulihan LittleFS (dari ${rows.length} log terbaru)`;
   document.getElementById("sync-badge").textContent =
     `Sinkron: ${new Date(latest.created_at).toLocaleTimeString("id-ID")}`;
 
+  document.getElementById("sum-realtime").textContent = `Real-time: ${realtimeCount}`;
+  document.getElementById("sum-littlefs").textContent = `LittleFS Sync: ${batchCount}`;
+
+  // Grafik lebih rapi dengan garis batas Threshold 40%
   const ordered = [...rows].reverse();
-  const labels = ordered.map((r) => new Date(r.recorded_at).toLocaleTimeString("id-ID"));
+  const labels = ordered.map((r) =>
+    new Date(r.recorded_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+  );
   const soilData = ordered.map((r) => r.soil_moisture);
   const tempData = ordered.map((r) => r.air_temp);
   const humData = ordered.map((r) => r.air_humidity);
+  const thresholdLine = ordered.map(() => 40);
 
   if (!sensorChart) {
     const ctx = document.getElementById("sensorChart").getContext("2d");
@@ -69,33 +77,75 @@ function updateDashboard(rows) {
       data: {
         labels,
         datasets: [
-          { label: "Kelembapan Tanah (%)", data: soilData, borderColor: "#16a34a", tension: 0.3 },
-          { label: "Suhu Udara (°C)", data: tempData, borderColor: "#ea580c", tension: 0.3 },
-          { label: "Kelembapan Udara (%)", data: humData, borderColor: "#0284c7", tension: 0.3 },
+          {
+            label: "Kelembapan Tanah (%)",
+            data: soilData,
+            borderColor: "#16a34a",
+            backgroundColor: "rgba(22, 163, 74, 0.08)",
+            fill: true,
+            borderWidth: 2.5,
+            pointRadius: 2.5,
+            tension: 0.25,
+          },
+          {
+            label: "Suhu Udara (°C)",
+            data: tempData,
+            borderColor: "#ea580c",
+            borderWidth: 2,
+            pointRadius: 2,
+            tension: 0.25,
+          },
+          {
+            label: "Kelembapan Udara (%)",
+            data: humData,
+            borderColor: "#0284c7",
+            borderWidth: 2,
+            pointRadius: 2,
+            tension: 0.25,
+          },
+          {
+            label: "Batas Threshold (40%)",
+            data: thresholdLine,
+            borderColor: "#ef4444",
+            borderDash: [6, 6],
+            borderWidth: 1.5,
+            pointRadius: 0,
+          },
         ],
       },
-      options: { responsive: true, maintainAspectRatio: false },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        scales: {
+          y: { min: 0, max: 100, ticks: { stepSize: 20 }, grid: { color: "rgba(148,163,184,0.18)" } },
+          x: { ticks: { maxTicksLimit: 8 }, grid: { display: false } },
+        },
+      },
     });
   } else {
     sensorChart.data.labels = labels;
     sensorChart.data.datasets[0].data = soilData;
     sensorChart.data.datasets[1].data = tempData;
     sensorChart.data.datasets[2].data = humData;
+    sensorChart.data.datasets[3].data = thresholdLine;
     sensorChart.update();
   }
 
+  // Tabel Riwayat Penyiraman & Sinkronisasi (20 data terbaru)
   const tbody = document.getElementById("history-body");
   tbody.innerHTML = rows
-    .slice(0, 15)
+    .slice(0, 20)
     .map(
       (r) => `
       <tr>
-        <td>#${r.seq_number}</td>
+        <td><strong>#${r.seq_number}</strong></td>
         <td>${new Date(r.recorded_at).toLocaleString("id-ID")}</td>
-        <td>${r.soil_moisture.toFixed(1)} %</td>
-        <td>${r.air_temp.toFixed(1)} °C / ${r.air_humidity.toFixed(1)} %</td>
-        <td class="${r.pump_status ? "tag-on" : "tag-off"}">${r.pump_status ? "ON" : "OFF"}</td>
-        <td>${r.is_synced_batch ? "LittleFS Sync" : "Real-time"}</td>
+        <td><strong>${r.soil_moisture.toFixed(1)} %</strong></td>
+        <td>${r.air_temp.toFixed(1)} °C</td>
+        <td>${r.air_humidity.toFixed(1)} %</td>
+        <td><span class="pill ${r.pump_status ? "pill-blue" : "pill-gray"}">${r.pump_status ? "ON (Menyiram)" : "OFF"}</span></td>
+        <td><span class="pill ${r.is_synced_batch ? "pill-amber" : "pill-green"}">${r.is_synced_batch ? "LittleFS Sync" : "Real-time"}</span></td>
       </tr>
     `
     )
