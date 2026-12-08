@@ -4,44 +4,59 @@ body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background-color: #faf9f5;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='135' r='74' fill='%23ef4444' fill-opacity='0.28'/%3E%3Ccircle cx='95' cy='108' r='16' fill='%23ffffff' fill-opacity='0.45'/%3E%3Cpath d='M120 62c-11-20-38-20-45-5 16 5 29 9 45 22 16-13 29-17 45-22-7-15-34-15-45 5z' fill='%2316a34a' fill-opacity='0.42'/%3E%3Crect x='116' y='40' width='8' height='24' rx='4' fill='%2315803d' fill-opacity='0.42'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Ccircle cx='90' cy='102' r='54' fill='%23dc2626' fill-opacity='0.24'/%3E%3Ccircle cx='72' cy='82' r='11' fill='%23ffffff' fill-opacity='0.4'/%3E%3Cpath d='M90 48c-8-15-28-15-33-4 12 4 21 7 33 16 12-9 21-12 33-16-5-11-25-11-33 4z' fill='%2316a34a' fill-opacity='0.38'/%3E%3Crect x='87' y='32' width='6' height='18' rx='3' fill='%2315803d' fill-opacity='0.38'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Ccircle cx='110' cy='125' r='64' fill='%23ef4444' fill-opacity='0.82'/%3E%3Cpath d='M110 61c25 0 46 22 46 56 0 36-26 68-56 68 24-8 38-36 38-66 0-30-12-52-28-58z' fill='%23dc2626' fill-opacity='0.65'/%3E%3Cellipse cx='84' cy='98' rx='12' ry='18' transform='rotate(-25 84 98)' fill='%23ffffff' fill-opacity='0.45'/%3E%3Cpath d='M110 64c-10-18-35-18-42-4 15 4 27 8 42 20 15-12 27-16 42-20-7-14-32-14-42 4z' fill='%2316a34a'/%3E%3Crect x='106' y='40' width='8' height='24' rx='4' fill='%2315803d'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Ccircle cx='80' cy='92' r='46' fill='%23ef4444' fill-opacity='0.78'/%3E%3Cellipse cx='62' cy='72' rx='8' ry='13' transform='rotate(-25 62 72)' fill='%23ffffff' fill-opacity='0.45'/%3E%3Cpath d='M80 48c-8-14-26-14-31-3 11 3 20 6 31 15 11-9 20-12 31-15-5-11-23-11-31 3z' fill='%2316a34a'/%3E%3Crect x='77' y='30' width='6' height='18' rx='3' fill='%2315803d'/%3E%3C/svg%3E");
   background-repeat: no-repeat, no-repeat;
-  background-position: right 2% bottom 3%, left 2% top 17%;
+  background-position: right 2% bottom 3%, left 1.5% top 22%;
   background-attachment: fixed;
   color: #1e293b;
   line-height: 1.5;
 }
 
 .topbar {
-  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
   color: #fff;
-  padding: 1.5rem 2.25rem;
+  padding: 2rem 1.5rem 1.75rem;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 1rem;
+  text-align: center;
+  gap: 0.9rem;
   border-bottom: 5px solid #ef4444;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
 }
 
 .topbar h1 {
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin-bottom: 0.2rem;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
-.subtitle { font-size: 0.95rem; color: #cbd5e1; }
-.subtitle strong { color: #fca5a5; }
-.status-badges { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.subtitle {
+  font-size: 1rem;
+  color: #cbd5e1;
+}
+.subtitle strong {
+  color: #fca5a5;
+}
+
+.status-badges {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
 
 .badge {
-  padding: 0.45rem 0.95rem;
+  padding: 0.45rem 1rem;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 .badge.online { background: #22c55e; color: #052e16; }
 .badge.offline { background: #ef4444; color: #fff; }
@@ -61,7 +76,7 @@ body {
 }
 
 .card, .panel {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.93);
   backdrop-filter: blur(4px);
   border-radius: 14px;
   padding: 1.35rem;
@@ -77,7 +92,6 @@ body {
   border-top: 4px solid #16a34a;
 }
 
-/* Warna berbeda tiap kartu agar tidak monoton */
 .card:nth-child(1) .value { color: #15803d; }
 .card:nth-child(2) { border-top-color: #ea580c; }
 .card:nth-child(2) .value { color: #ea580c; }
