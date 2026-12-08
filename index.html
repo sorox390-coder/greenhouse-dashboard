@@ -11,20 +11,21 @@
   <header class="topbar">
     <div>
       <h1>Mini Greenhouse Penyemaian Tomat</h1>
-      <p class="subtitle">Metode Kendali: <strong>Threshold Tunggal (40%)</strong></p>
+      <p class="subtitle">Sistem Irigasi Otomatis <strong>Threshold Tunggal (40%)</strong> &amp; Sinkronisasi LittleFS</p>
     </div>
     <div class="status-badges">
       <span id="conn-badge" class="badge offline">Memeriksa...</span>
-      <span id="sync-badge" class="badge sync">Sinkronisasi: -</span>
+      <span id="sync-badge" class="badge sync">Sinkron: -</span>
     </div>
   </header>
 
   <main class="container">
+    <!-- 5 Kartu Indikator Utama -->
     <section class="cards-grid">
       <div class="card">
-        <span class="label">Kelembapan Media Tanam</span>
+        <span class="label">Kelembapan Media</span>
         <strong id="val-soil" class="value">-- %</strong>
-        <span class="hint">Target aktif pompa: &lt; 40%</span>
+        <span class="hint">Pompa aktif jika &lt; 40%</span>
       </div>
       <div class="card">
         <span class="label">Suhu Udara (DHT22)</span>
@@ -37,40 +38,53 @@
         <span class="hint">Pemantauan lingkungan</span>
       </div>
       <div class="card">
-        <span class="label">Status Pompa Irigasi</span>
+        <span class="label">Status Pompa</span>
         <strong id="val-pump" class="value">--</strong>
         <span id="val-pump-time" class="hint">Menunggu data...</span>
       </div>
       <div class="card">
-        <span class="label">Status Sinkronisasi Data</span>
+        <span class="label">Sinkronisasi Data</span>
         <strong id="val-sync-count" class="value">0</strong>
-        <span id="val-sync-detail" class="hint">Total rekaman tersimpan</span>
+        <span id="val-sync-detail" class="hint">Total rekaman masuk</span>
       </div>
     </section>
 
+    <!-- Grafik Sensor yang Lebih Simpel -->
     <section class="panel">
-      <h2>Grafik Data Sensor (30 Rekaman Terakhir)</h2>
+      <div class="panel-header">
+        <h2>Grafik Pemantauan Sensor (30 Data Terakhir)</h2>
+        <span class="panel-note">Garis putus-putus = Batas Threshold 40%</span>
+      </div>
       <div class="chart-wrap">
         <canvas id="sensorChart"></canvas>
       </div>
     </section>
 
+    <!-- Bagian Utama Proposal: Riwayat Data & Status Sinkronisasi -->
     <section class="panel">
-      <h2>Riwayat Penyiraman & Log Terbaru</h2>
+      <div class="panel-header">
+        <h2>Riwayat Penyiraman &amp; Sinkronisasi Data</h2>
+        <div class="sync-summary">
+          <span id="sum-realtime" class="pill pill-green">Real-time: 0</span>
+          <span id="sum-littlefs" class="pill pill-amber">LittleFS Sync: 0</span>
+          <span class="pill pill-gray">Anti-Duplikat: Aktif</span>
+        </div>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>No. Urut</th>
-              <th>Waktu (RTC)</th>
+              <th>Waktu Kejadian (RTC)</th>
               <th>Kelembapan Tanah</th>
-              <th>Suhu / Udara</th>
+              <th>Suhu Udara</th>
+              <th>Kelembapan Udara</th>
               <th>Status Pompa</th>
               <th>Sumber Kirim</th>
             </tr>
           </thead>
           <tbody id="history-body">
-            <tr><td colspan="6">Memuat data...</td></tr>
+            <tr><td colspan="7">Memuat riwayat data...</td></tr>
           </tbody>
         </table>
       </div>
