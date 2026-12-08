@@ -9,17 +9,20 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <h1>Mini Greenhouse Penyemaian Tomat</h1>
-      <p class="subtitle">Sistem Irigasi Otomatis <strong>Threshold Tunggal (40%)</strong> &amp; Sinkronisasi LittleFS</p>
-    </div>
-    <div class="status-badges">
-      <span id="conn-badge" class="badge offline">Memeriksa...</span>
-      <span id="sync-badge" class="badge sync">Sinkron: -</span>
-    </div>
+    <h1>Mini Greenhouse Penyemaian Tomat</h1>
+    <p class="subtitle">Sistem Irigasi Otomatis <strong>Threshold Tunggal (40%)</strong> &amp; Sinkronisasi LittleFS</p>
   </header>
 
   <main class="container">
+    <!-- Bar Status Koneksi & Sinkronisasi -->
+    <section class="status-bar">
+      <span class="status-bar-title">Status Perangkat: <strong>greenhouse-01</strong></span>
+      <div class="status-badges">
+        <span id="conn-badge" class="badge offline">Memeriksa...</span>
+        <span id="sync-badge" class="badge sync">Sinkron: -</span>
+      </div>
+    </section>
+
     <!-- 5 Kartu Indikator Utama -->
     <section class="cards-grid">
       <div class="card">
@@ -49,7 +52,7 @@
       </div>
     </section>
 
-    <!-- Grafik Sensor yang Lebih Simpel -->
+    <!-- Grafik Sensor -->
     <section class="panel">
       <div class="panel-header">
         <h2>Grafik Pemantauan Sensor (30 Data Terakhir)</h2>
@@ -60,7 +63,7 @@
       </div>
     </section>
 
-    <!-- Bagian Utama Proposal: Riwayat Data & Status Sinkronisasi -->
+    <!-- Riwayat Penyiraman & Sinkronisasi -->
     <section class="panel">
       <div class="panel-header">
         <h2>Riwayat Penyiraman &amp; Sinkronisasi Data</h2>
