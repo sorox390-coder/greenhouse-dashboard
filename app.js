@@ -1,6 +1,5 @@
 const SUPABASE_URL = "https://ehgwtskgjuytmizezufr.supabase.co";
-const SUPABASE_ANON_KEY = "TEMPEL_ANON_KEY_EYJ_KAMU_DISINI";
-
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVoZ3d0c2tnanV5dG1pemV6dWZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzYyOTEsImV4cCI6MjExMjIxMjI5MX0.c8hVQ2AaMUBDMWkJvm6_3gGiRNw7-JAqb40y9bGqJkE";
 let sensorChart = null;
 
 async function fetchSensorData() {
