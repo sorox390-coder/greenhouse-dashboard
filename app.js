@@ -1,6 +1,9 @@
 const SUPABASE_URL = "https://ehgwtskgjuytmizezufr.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVoZ3d0c2tnanV5dG1pemV6dWZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzYyOTEsImV4cCI6MjExMjIxMjI5MX0.c8hVQ2AaMUBDMWkJvm6_3gGiRNw7-JAqb40y9bGqJkE";
+
 let sensorChart = null;
+let latestRows = [];
+let activeFilter = "all";
 
 async function fetchSensorData() {
   const endpoint = `${SUPABASE_URL}/rest/v1/sensor_logs?select=*&order=seq_number.desc&limit=30`;
@@ -17,6 +20,7 @@ async function fetchSensorData() {
 
     if (rows.length === 0) return;
 
+    latestRows = rows;
     updateDashboard(rows);
   } catch (err) {
     console.error(err);
@@ -29,6 +33,15 @@ function updateDashboard(rows) {
   const latest = rows[0];
 
   document.getElementById("val-soil").textContent = `${latest.soil_moisture.toFixed(1)} %`;
+  const soilStatusEl = document.getElementById("val-soil-status");
+  if (latest.soil_moisture < 50) {
+    soilStatusEl.textContent = "Kondisi: Kering (Pompa Aktif)";
+  } else if (latest.soil_moisture <= 75) {
+    soilStatusEl.textContent = "Kondisi: Optimal (Lembap)";
+  } else {
+    soilStatusEl.textContent = "Kondisi: Basah / Jenuh";
+  }
+
   document.getElementById("val-temp").textContent = `${latest.air_temp.toFixed(1)} °C`;
   document.getElementById("val-hum").textContent = `${latest.air_humidity.toFixed(1)} %`;
 
@@ -52,14 +65,13 @@ function updateDashboard(rows) {
   const realtimeCount = rows.length - batchCount;
   document.getElementById("val-sync-count").textContent = `${latest.seq_number}`;
   document.getElementById("val-sync-detail").textContent =
-    `${batchCount} pulihan LittleFS (dari ${rows.length} log terbaru)`;
+    `${batchCount} pulihan LittleFS (30 log terbaru)`;
   document.getElementById("sync-badge").textContent =
     `Sinkron: ${new Date(latest.created_at).toLocaleTimeString("id-ID")}`;
 
   document.getElementById("sum-realtime").textContent = `Real-time: ${realtimeCount}`;
   document.getElementById("sum-littlefs").textContent = `LittleFS Sync: ${batchCount}`;
 
-  // Grafik lebih rapi dengan garis batas Threshold 40%
   const ordered = [...rows].reverse();
   const labels = ordered.map((r) =>
     new Date(r.recorded_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
@@ -67,7 +79,7 @@ function updateDashboard(rows) {
   const soilData = ordered.map((r) => r.soil_moisture);
   const tempData = ordered.map((r) => r.air_temp);
   const humData = ordered.map((r) => r.air_humidity);
-  const thresholdLine = ordered.map(() => 40);
+  const thresholdLine = ordered.map(() => 50);
 
   if (!sensorChart) {
     const ctx = document.getElementById("sensorChart").getContext("2d");
@@ -103,7 +115,7 @@ function updateDashboard(rows) {
             tension: 0.25,
           },
           {
-            label: "Batas Threshold (40%)",
+            label: "Batas Threshold (50%)",
             data: thresholdLine,
             borderColor: "#ef4444",
             borderDash: [6, 6],
@@ -131,9 +143,31 @@ function updateDashboard(rows) {
     sensorChart.update();
   }
 
-  // Tabel Riwayat Penyiraman & Sinkronisasi (20 data terbaru)
+  renderTable();
+}
+
+function setFilter(filterType, btn) {
+  activeFilter = filterType;
+  document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTable();
+}
+
+function renderTable() {
+  let filtered = latestRows;
+  if (activeFilter === "pump_on") {
+    filtered = latestRows.filter((r) => r.pump_status);
+  } else if (activeFilter === "littlefs") {
+    filtered = latestRows.filter((r) => r.is_synced_batch);
+  }
+
   const tbody = document.getElementById("history-body");
-  tbody.innerHTML = rows
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7">Tidak ada data untuk filter ini.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered
     .slice(0, 20)
     .map(
       (r) => `
@@ -149,6 +183,46 @@ function updateDashboard(rows) {
     `
     )
     .join("");
+}
+
+async function exportCSV() {
+  const endpoint = `${SUPABASE_URL}/rest/v1/sensor_logs?select=*&order=seq_number.asc&limit=1000`;
+  try {
+    const res = await fetch(endpoint, {
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      },
+    });
+    const rows = await res.json();
+    if (!rows.length) return alert("Belum ada data untuk diunduh.");
+
+    const header = "seq_number,recorded_at,soil_moisture,air_temp,air_humidity,pump_status,control_method,sumber_kirim\n";
+    const body = rows
+      .map((r) =>
+        [
+          r.seq_number,
+          r.recorded_at,
+          r.soil_moisture,
+          r.air_temp,
+          r.air_humidity,
+          r.pump_status ? "ON" : "OFF",
+          r.control_method,
+          r.is_synced_batch ? "LittleFS_Sync" : "Real-time",
+        ].join(",")
+      )
+      .join("\n");
+
+    const blob = new Blob([header + body], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `greenhouse-logs-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    alert("Gagal mengunduh CSV.");
+  }
 }
 
 fetchSensorData();
