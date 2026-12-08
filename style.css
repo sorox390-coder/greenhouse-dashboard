@@ -14,14 +14,9 @@ body {
 }
 
 .topbar {
-  position: relative;
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
   color: #fff;
-  padding: 2rem 1.5rem 1.85rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  padding: 2rem 1.5rem 1.8rem;
   text-align: center;
   border-bottom: 5px solid #ef4444;
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
@@ -39,39 +34,46 @@ body {
 .subtitle { font-size: 1rem; color: #cbd5e1; }
 .subtitle strong { color: #fca5a5; }
 
-.status-badges {
-  position: absolute;
-  top: 1.15rem;
-  right: 1.5rem;
+.container {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+}
+
+.status-bar {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.25rem;
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.status-bar-title {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.status-badges {
+  display: flex;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
 
-@media (max-width: 900px) {
-  .status-badges {
-    position: static;
-    margin-top: 0.9rem;
-    justify-content: center;
-  }
-}
-
 .badge {
-  padding: 0.38rem 0.85rem;
+  padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
-.badge.online { background: #22c55e; color: #052e16; }
-.badge.offline { background: #ef4444; color: #fff; }
-.badge.sync { background: #fff; color: #1e293b; }
-
-.container {
-  max-width: 1200px;
-  margin: 1.75rem auto;
-  padding: 0 1.25rem;
-}
+.badge.online { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+.badge.offline { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.badge.sync { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
 
 .cards-grid {
   display: grid;
