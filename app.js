@@ -186,19 +186,29 @@ function renderTable() {
 }
 
 async function exportCSV() {
-  const endpoint = `${SUPABASE_URL}/rest/v1/sensor_logs?select=*&order=seq_number.asc&limit=1000`;
+  let allRows = [];
+  let offset = 0;
+  const pageSize = 1000;
+
   try {
-    const res = await fetch(endpoint, {
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      },
-    });
-    const rows = await res.json();
-    if (!rows.length) return alert("Belum ada data untuk diunduh.");
+    while (true) {
+      const endpoint = `${SUPABASE_URL}/rest/v1/sensor_logs?select=*&order=seq_number.asc&limit=${pageSize}&offset=${offset}`;
+      const res = await fetch(endpoint, {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        },
+      });
+      const batch = await res.json();
+      allRows = allRows.concat(batch);
+      if (batch.length < pageSize) break;
+      offset += pageSize;
+    }
+
+    if (!allRows.length) return alert("Belum ada data untuk diunduh.");
 
     const header = "seq_number,recorded_at,soil_moisture,air_temp,air_humidity,pump_status,control_method,sumber_kirim\n";
-    const body = rows
+    const body = allRows
       .map((r) =>
         [
           r.seq_number,
