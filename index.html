@@ -9,36 +9,44 @@
 </head>
 <body>
   <header class="topbar">
-    <h1>Mini Greenhouse Penyemaian Tomat</h1>
-    <p class="subtitle">Sistem Irigasi Otomatis <strong>Threshold Tunggal (40%)</strong> &amp; Sinkronisasi LittleFS</p>
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🍅</span>
+        <div>
+          <h1>Mini Greenhouse Penyemaian Tomat</h1>
+          <p class="subtitle">Irigasi Otomatis <strong>Threshold Tunggal (50%)</strong> &amp; Sinkronisasi Offline-First LittleFS</p>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main class="container">
-    <!-- Bar Status Koneksi & Sinkronisasi -->
     <section class="status-bar">
-      <span class="status-bar-title">Status Perangkat: <strong>greenhouse-01</strong></span>
+      <div class="status-bar-left">
+        <span class="dot"></span>
+        <span>Perangkat: <strong>greenhouse-01</strong></span>
+      </div>
       <div class="status-badges">
         <span id="conn-badge" class="badge offline">Memeriksa...</span>
         <span id="sync-badge" class="badge sync">Sinkron: -</span>
       </div>
     </section>
 
-    <!-- 5 Kartu Indikator Utama -->
     <section class="cards-grid">
       <div class="card">
         <span class="label">Kelembapan Media</span>
         <strong id="val-soil" class="value">-- %</strong>
-        <span class="hint">Pompa aktif jika &lt; 40%</span>
+        <span id="val-soil-status" class="hint">Batas pompa aktif: &lt; 50%</span>
       </div>
       <div class="card">
         <span class="label">Suhu Udara (DHT22)</span>
         <strong id="val-temp" class="value">-- °C</strong>
-        <span class="hint">Pemantauan lingkungan</span>
+        <span class="hint">Pemantauan mikroklimat</span>
       </div>
       <div class="card">
         <span class="label">Kelembapan Udara</span>
         <strong id="val-hum" class="value">-- %</strong>
-        <span class="hint">Pemantauan lingkungan</span>
+        <span class="hint">Pemantauan mikroklimat</span>
       </div>
       <div class="card">
         <span class="label">Status Pompa</span>
@@ -46,33 +54,43 @@
         <span id="val-pump-time" class="hint">Menunggu data...</span>
       </div>
       <div class="card">
-        <span class="label">Sinkronisasi Data</span>
+        <span class="label">Total Rekaman</span>
         <strong id="val-sync-count" class="value">0</strong>
-        <span id="val-sync-detail" class="hint">Total rekaman masuk</span>
+        <span id="val-sync-detail" class="hint">Menunggu sinkronisasi...</span>
       </div>
     </section>
 
-    <!-- Grafik Sensor -->
     <section class="panel">
       <div class="panel-header">
         <h2>Grafik Pemantauan Sensor (30 Data Terakhir)</h2>
-        <span class="panel-note">Garis putus-putus = Batas Threshold 40%</span>
+        <span class="panel-note">Garis putus-putus = Batas Threshold 50%</span>
       </div>
       <div class="chart-wrap">
         <canvas id="sensorChart"></canvas>
       </div>
     </section>
 
-    <!-- Riwayat Penyiraman & Sinkronisasi -->
     <section class="panel">
       <div class="panel-header">
-        <h2>Riwayat Penyiraman &amp; Sinkronisasi Data</h2>
-        <div class="sync-summary">
-          <span id="sum-realtime" class="pill pill-green">Real-time: 0</span>
-          <span id="sum-littlefs" class="pill pill-amber">LittleFS Sync: 0</span>
-          <span class="pill pill-gray">Anti-Duplikat: Aktif</span>
+        <div>
+          <h2>Riwayat Penyiraman &amp; Sinkronisasi Data</h2>
+        </div>
+        <div class="toolbar">
+          <div class="filter-group">
+            <button class="filter-btn active" onclick="setFilter('all', this)">Semua</button>
+            <button class="filter-btn" onclick="setFilter('pump_on', this)">Pompa ON</button>
+            <button class="filter-btn" onclick="setFilter('littlefs', this)">LittleFS Sync</button>
+          </div>
+          <button class="export-btn" onclick="exportCSV()">Export CSV</button>
         </div>
       </div>
+
+      <div class="sync-summary">
+        <span id="sum-realtime" class="pill pill-green">Real-time: 0</span>
+        <span id="sum-littlefs" class="pill pill-amber">LittleFS Sync: 0</span>
+        <span class="pill pill-gray">Anti-Duplikat: Aktif (device_id + seq)</span>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -93,6 +111,10 @@
       </div>
     </section>
   </main>
+
+  <footer class="footer">
+    Prototipe IoT Penyemaian Tomat · D4 Teknik Telekomunikasi · Politeknik Negeri Semarang
+  </footer>
 
   <script src="app.js"></script>
 </body>
