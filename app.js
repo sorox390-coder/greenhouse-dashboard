@@ -1,7 +1,9 @@
 const SUPABASE_URL = "https://ehgwtskgjuytmizezufr.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVoZ3d0c2tnanV5dG1pemV6dWZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzYyOTEsImV4cCI6MjExMjIxMjI5MX0.c8hVQ2AaMUBDMWkJvm6_3gGiRNw7-JAqb40y9bGqJkE";
 
-let sensorChart = null;
+let soilChart = null;
+let tempChart = null;
+let humChart = null;
 let latestRows = [];
 let activeFilter = "all";
 
@@ -81,9 +83,9 @@ function updateDashboard(rows) {
   const humData = ordered.map((r) => r.air_humidity);
   const thresholdLine = ordered.map(() => 50);
 
-  if (!sensorChart) {
-    const ctx = document.getElementById("sensorChart").getContext("2d");
-    sensorChart = new Chart(ctx, {
+  // 1. Grafik Kelembapan Tanah + Threshold 50%
+  if (!soilChart) {
+    soilChart = new Chart(document.getElementById("soilChart").getContext("2d"), {
       type: "line",
       data: {
         labels,
@@ -92,26 +94,10 @@ function updateDashboard(rows) {
             label: "Kelembapan Tanah (%)",
             data: soilData,
             borderColor: "#16a34a",
-            backgroundColor: "rgba(22, 163, 74, 0.08)",
+            backgroundColor: "rgba(22, 163, 74, 0.10)",
             fill: true,
             borderWidth: 2.5,
-            pointRadius: 2.5,
-            tension: 0.25,
-          },
-          {
-            label: "Suhu Udara (°C)",
-            data: tempData,
-            borderColor: "#ea580c",
-            borderWidth: 2,
-            pointRadius: 2,
-            tension: 0.25,
-          },
-          {
-            label: "Kelembapan Udara (%)",
-            data: humData,
-            borderColor: "#0284c7",
-            borderWidth: 2,
-            pointRadius: 2,
+            pointRadius: 3,
             tension: 0.25,
           },
           {
@@ -119,7 +105,7 @@ function updateDashboard(rows) {
             data: thresholdLine,
             borderColor: "#ef4444",
             borderDash: [6, 6],
-            borderWidth: 1.5,
+            borderWidth: 1.8,
             pointRadius: 0,
           },
         ],
@@ -129,18 +115,86 @@ function updateDashboard(rows) {
         maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
         scales: {
-          y: { min: 0, max: 100, ticks: { stepSize: 20 }, grid: { color: "rgba(148,163,184,0.18)" } },
+          y: { min: 0, max: 100, ticks: { stepSize: 20 }, grid: { color: "rgba(148,163,184,0.16)" } },
           x: { ticks: { maxTicksLimit: 8 }, grid: { display: false } },
         },
       },
     });
   } else {
-    sensorChart.data.labels = labels;
-    sensorChart.data.datasets[0].data = soilData;
-    sensorChart.data.datasets[1].data = tempData;
-    sensorChart.data.datasets[2].data = humData;
-    sensorChart.data.datasets[3].data = thresholdLine;
-    sensorChart.update();
+    soilChart.data.labels = labels;
+    soilChart.data.datasets[0].data = soilData;
+    soilChart.data.datasets[1].data = thresholdLine;
+    soilChart.update();
+  }
+
+  // 2. Grafik Suhu Udara (Skala terfokus agar fluktuasi terlihat jelas)
+  if (!tempChart) {
+    tempChart = new Chart(document.getElementById("tempChart").getContext("2d"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Suhu Udara (°C)",
+            data: tempData,
+            borderColor: "#ea580c",
+            backgroundColor: "rgba(234, 88, 12, 0.10)",
+            fill: true,
+            borderWidth: 2.5,
+            pointRadius: 2.5,
+            tension: 0.25,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { suggestedMin: 20, suggestedMax: 40, grid: { color: "rgba(148,163,184,0.16)" } },
+          x: { ticks: { maxTicksLimit: 6 }, grid: { display: false } },
+        },
+      },
+    });
+  } else {
+    tempChart.data.labels = labels;
+    tempChart.data.datasets[0].data = tempData;
+    tempChart.update();
+  }
+
+  // 3. Grafik Kelembapan Udara
+  if (!humChart) {
+    humChart = new Chart(document.getElementById("humChart").getContext("2d"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Kelembapan Udara (%)",
+            data: humData,
+            borderColor: "#0284c7",
+            backgroundColor: "rgba(2, 132, 199, 0.10)",
+            fill: true,
+            borderWidth: 2.5,
+            pointRadius: 2.5,
+            tension: 0.25,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 100, ticks: { stepSize: 20 }, grid: { color: "rgba(148,163,184,0.16)" } },
+          x: { ticks: { maxTicksLimit: 6 }, grid: { display: false } },
+        },
+      },
+    });
+  } else {
+    humChart.data.labels = labels;
+    humChart.data.datasets[0].data = humData;
+    humChart.update();
   }
 
   renderTable();
@@ -207,7 +261,7 @@ async function exportCSV() {
 
     if (!allRows.length) return alert("Belum ada data untuk diunduh.");
 
-    const header = "seq_number,recorded_at,soil_moisture,air_temp,air_humidity,pump_status,control_method,sumber_kirim\n";
+    const header = "sep=,\nseq_number,recorded_at,soil_moisture,air_temp,air_humidity,pump_status,control_method,sumber_kirim\n";
     const body = allRows
       .map((r) =>
         [
