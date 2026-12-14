@@ -4,231 +4,168 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mini Greenhouse Tomat - Monitoring IoT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini Greenhouse Tomat - Monitoring IoT</title>
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
+  <!-- Hiasan tomat di latar belakang putih -->
+  <div class="bg-tomato bg-tomato-tl" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="68" r="40" fill="#EF4444" fill-opacity="0.18" />
+      <ellipse cx="47" cy="55" rx="9" ry="15" transform="rotate(-25 47 55)" fill="#FFFFFF" fill-opacity="0.35" />
+      <path d="M60 32C55 20 44 18 38 23C46 27 52 31 56 35C48 33 40 36 35 42C44 42 52 40 58 37C58 43 60 48 63 51C64 44 65 40 64 36C70 40 78 42 86 40C80 35 72 33 65 34C69 29 76 25 83 23C75 18 65 21 60 32Z" fill="#16A34A" fill-opacity="0.28" />
+      <path d="M60 31C60 22 63 15 67 12" stroke="#15803D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" />
+    </svg>
+  </div>
+  <div class="bg-tomato bg-tomato-br" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="68" r="42" fill="#EF4444" fill-opacity="0.16" />
+      <ellipse cx="46" cy="54" rx="10" ry="16" transform="rotate(-25 46 54)" fill="#FFFFFF" fill-opacity="0.32" />
+      <path d="M60 30C55 18 44 16 38 21C46 25 52 29 56 33C48 31 40 34 35 40C44 40 52 38 58 35C58 41 60 46 63 49C64 42 65 38 64 34C70 38 78 40 86 38C80 33 72 31 65 32C69 27 76 23 83 21C75 16 65 19 60 30Z" fill="#16A34A" fill-opacity="0.26" />
+      <path d="M60 29C60 20 63 13 67 10" stroke="#15803D" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- Header -->
   <header class="topbar">
+    <div class="topbar-tomato topbar-tomato-left" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="36" r="20" fill="#EF4444" />
+        <ellipse cx="25" cy="30" rx="4" ry="7" transform="rotate(-25 25 30)" fill="#FCA5A5" fill-opacity="0.65" />
+        <path d="M32 18C29 12 24 11 20 14C25 16 28 18 30 20C25 19 21 21 19 24C24 24 28 23 31 21C31 24 32 27 34 28C34 24 35 22 34 20C38 22 42 23 46 22C43 19 39 18 35 19C37 16 40 14 44 13C40 10 35 12 32 18Z" fill="#22C55E" />
+      </svg>
+    </div>
+
     <div class="topbar-inner">
       <h1>Mini Greenhouse Penyemaian Tomat</h1>
-      <p class="subtitle">Irigasi Otomatis <strong>Threshold Tunggal (50%)</strong> &amp; Sinkronisasi Offline-First LittleFS</p>
+      <p>Irigasi Otomatis <span class="accent-text">Threshold Tunggal (50%)</span> &amp; Sinkronisasi Offline-First LittleFS</p>
+    </div>
+
+    <div class="topbar-tomato topbar-tomato-right" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="36" r="20" fill="#EF4444" />
+        <ellipse cx="25" cy="30" rx="4" ry="7" transform="rotate(-25 25 30)" fill="#FCA5A5" fill-opacity="0.65" />
+        <path d="M32 18C29 12 24 11 20 14C25 16 28 18 30 20C25 19 21 21 19 24C24 24 28 23 31 21C31 24 32 27 34 28C34 24 35 22 34 20C38 22 42 23 46 22C43 19 39 18 35 19C37 16 40 14 44 13C40 10 35 12 32 18Z" fill="#22C55E" />
+      </svg>
     </div>
   </header>
 
   <main class="container">
+    <!-- Status Perangkat -->
     <section class="status-bar">
-      <div class="status-bar-left">
-        <span class="dot"></span>
+      <div class="device-info">
+        <span class="dot-live"></span>
         <span>Perangkat: <strong>greenhouse-01</strong></span>
       </div>
-      <div class="status-badges">
-        <span id="conn-badge" class="badge offline">Memeriksa...</span>
-        <span id="sync-badge" class="badge sync">Sinkron: -</span>
+      <div class="status-pills">
+        <span id="badge-esp" class="pill pill-wait">Memeriksa...</span>
+        <span id="badge-sync" class="pill pill-neutral">Sinkron: -</span>
       </div>
     </section>
 
-    <section class="cards-grid">
-      <div class="card">
-        <span class="label">Kelembapan Media</span>
-        <strong id="val-soil" class="value">-- %</strong>
-        <span id="val-soil-status" class="hint">Batas pompa aktif: &lt; 50%</span>
-      </div>
-      <div class="card">
-        <span class="label">Suhu Udara (DHT22)</span>
-        <strong id="val-temp" class="value">-- °C</strong>
-        <span class="hint">Pemantauan mikroklimat</span>
-      </div>
-      <div class="card">
-        <span class="label">Kelembapan Udara</span>
-        <strong id="val-hum" class="value">-- %</strong>
-        <span class="hint">Pemantauan mikroklimat</span>
-      </div>
-      <div class="card">
-        <span class="label">Status Pompa</span>
-        <strong id="val-pump" class="value">--</strong>
-        <span id="val-pump-time" class="hint">Menunggu data...</span>
-      </div>
-      <div class="card">
-        <span class="label">Total Rekaman</span>
-        <strong id="val-sync-count" class="value">0</strong>
-        <span id="val-sync-detail" class="hint">Menunggu sinkronisasi...</span>
-      </div>
+    <!-- 5 Kartu Metrik Utama -->
+    <section class="kpi-grid">
+      <article class="kpi-card kpi-soil">
+        <span class="kpi-label">KELEMBAPAN MEDIA</span>
+        <strong id="val-soil" class="kpi-value text-green">-- %</strong>
+        <span id="desc-soil" class="kpi-sub">Batas pompa aktif: &lt; 50%</span>
+      </article>
+
+      <article class="kpi-card kpi-temp">
+        <span class="kpi-label">SUHU UDARA (DHT22)</span>
+        <strong id="val-temp" class="kpi-value text-orange">-- °C</strong>
+        <span class="kpi-sub">Pemantauan mikroklimat</span>
+      </article>
+
+      <article class="kpi-card kpi-hum">
+        <span class="kpi-label">KELEMBAPAN UDARA</span>
+        <strong id="val-hum" class="kpi-value text-blue">-- %</strong>
+        <span class="kpi-sub">Pemantauan mikroklimat</span>
+      </article>
+
+      <article class="kpi-card kpi-pump">
+        <span class="kpi-label">STATUS POMPA</span>
+        <strong id="val-pump" class="kpi-value text-dark">--</strong>
+        <span id="val-pump-time" class="kpi-sub">Menunggu data...</span>
+      </article>
+
+      <article class="kpi-card kpi-total">
+        <span class="kpi-label">TOTAL REKAMAN</span>
+        <strong id="val-total" class="kpi-value text-red">0</strong>
+        <span id="desc-total" class="kpi-sub">Menunggu sinkronisasi...</span>
+      </article>
     </section>
 
-    <!-- Grafik 1: Kelembapan Tanah (Utama) -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>Grafik Kelembapan Media Tanam (%)</h2>
-        <span class="panel-note">Garis merah putus-putus = Batas Threshold 50%</span>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="soilChart"></canvas>
-      </div>
-    </section>
-
-    <!-- Grafik 2 & 3: Suhu Udara dan Kelembapan Udara Berdampingan -->
-    <section class="charts-row">
-      <div class="panel">
-        <div class="panel-header">
-          <h2>Grafik Suhu Udara (°C)</h2>
-          <span class="panel-note">Sensor DHT22</span>
-        </div>
-        <div class="chart-wrap-sm">
-          <canvas id="tempChart"></canvas>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <h2>Grafik Kelembapan Udara (%)</h2>
-          <span class="panel-note">Sensor DHT22</span>
-        </div>
-        <div class="chart-wrap-sm">
-          <canvas id="humChart"></canvas>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-header">
-        <h2>Riwayat Penyiraman &amp; Sinkronisasi Data</h2>
-        <div class="toolbar">
-          <div class="filter-group">
-            <button class="filter-btn active" onclick="setFilter('all', this)">Semua</button>
-            <button class="filter-btn" onclick="setFilter('pump_on', this)">Pompa ON</button>
-            <button class="filter-btn" onclick="setFilter('littlefs', this)">LittleFS Sync</button>
+    <!-- 3 Grafik Terpisah -->
+    <section class="charts-section">
+      <div class="card chart-card chart-full">
+        <div class="card-head">
+          <div>
+            <h2>Grafik Kelembapan Tanah (30 Data Terakhir)</h2>
+            <p class="card-sub">Garis putus-putus merah menunjukkan batas threshold pompa aktif (50%)</p>
           </div>
-          <button class="export-btn" onclick="exportCSV()">Export CSV</button>
+          <span class="legend-chip chip-green">Kelembapan Tanah (%)</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="soilChart"></canvas>
         </div>
       </div>
 
-      <div class="sync-summary">
-        <span id="sum-realtime" class="pill pill-green">Real-time: 0</span>
-        <span id="sum-littlefs" class="pill pill-amber">LittleFS Sync: 0</span>
-        <span class="pill pill-gray">Anti-Duplikat: Aktif (device_id + seq)</span>
-      </div>
+      <div class="charts-two-col">
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Grafik Suhu Udara</h2>
+              <p class="card-sub">Pembacaan sensor DHT22 (°C)</p>
+            </div>
+            <span class="legend-chip chip-orange">Suhu (°C)</span>
+          </div>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="tempChart"></canvas>
+          </div>
+        </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>No. Urut</th>
-              <th>Waktu Kejadian (RTC)</th>
-              <th>Kelembapan Tanah</th>
-              <th>Suhu Udara</th>
-              <th>Kelembapan Udara</th>
-              <th>Status Pompa</th>
-              <th>Sumber Kirim</th>
-            </tr>
-          </thead>
-          <tbody id="history-body">
-            <tr><td colspan="7">Memuat riwayat data...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    Prototipe IoT Penyemaian Tomat · D4 Teknik Telekomunikasi · Politeknik Negeri Semarang
-  </footer>
-
-  <script src="app.js"></script>
-</body>
-</html>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">🍅</span>
-        <div>
-          <h1>Mini Greenhouse Penyemaian Tomat</h1>
-          <p class="subtitle">Irigasi Otomatis <strong>Threshold Tunggal (50%)</strong> &amp; Sinkronisasi Offline-First LittleFS</p>
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Grafik Kelembapan Udara</h2>
+              <p class="card-sub">Pembacaan sensor DHT22 (%)</p>
+            </div>
+            <span class="legend-chip chip-blue">Udara (%)</span>
+          </div>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="humChart"></canvas>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="status-bar">
-      <div class="status-bar-left">
-        <span class="dot"></span>
-        <span>Perangkat: <strong>greenhouse-01</strong></span>
-      </div>
-      <div class="status-badges">
-        <span id="conn-badge" class="badge offline">Memeriksa...</span>
-        <span id="sync-badge" class="badge sync">Sinkron: -</span>
-      </div>
     </section>
 
-    <section class="cards-grid">
-      <div class="card">
-        <span class="label">Kelembapan Media</span>
-        <strong id="val-soil" class="value">-- %</strong>
-        <span id="val-soil-status" class="hint">Batas pompa aktif: &lt; 50%</span>
-      </div>
-      <div class="card">
-        <span class="label">Suhu Udara (DHT22)</span>
-        <strong id="val-temp" class="value">-- °C</strong>
-        <span class="hint">Pemantauan mikroklimat</span>
-      </div>
-      <div class="card">
-        <span class="label">Kelembapan Udara</span>
-        <strong id="val-hum" class="value">-- %</strong>
-        <span class="hint">Pemantauan mikroklimat</span>
-      </div>
-      <div class="card">
-        <span class="label">Status Pompa</span>
-        <strong id="val-pump" class="value">--</strong>
-        <span id="val-pump-time" class="hint">Menunggu data...</span>
-      </div>
-      <div class="card">
-        <span class="label">Total Rekaman</span>
-        <strong id="val-sync-count" class="value">0</strong>
-        <span id="val-sync-detail" class="hint">Menunggu sinkronisasi...</span>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-header">
-        <h2>Grafik Pemantauan Sensor (30 Data Terakhir)</h2>
-        <span class="panel-note">Garis putus-putus = Batas Threshold 50%</span>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="sensorChart"></canvas>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-header">
+    <!-- Tabel Riwayat -->
+    <section class="card table-card">
+      <div class="table-head">
         <div>
           <h2>Riwayat Penyiraman &amp; Sinkronisasi Data</h2>
-        </div>
-        <div class="toolbar">
-          <div class="filter-group">
-            <button class="filter-btn active" onclick="setFilter('all', this)">Semua</button>
-            <button class="filter-btn" onclick="setFilter('pump_on', this)">Pompa ON</button>
-            <button class="filter-btn" onclick="setFilter('littlefs', this)">LittleFS Sync</button>
+          <div class="summary-pills">
+            <span id="count-realtime" class="pill pill-green">Real-time: 0</span>
+            <span id="count-littlefs" class="pill pill-amber">LittleFS Sync: 0</span>
+            <span class="pill pill-neutral">Anti-Duplikat: Aktif (device_id + seq)</span>
           </div>
-          <button class="export-btn" onclick="exportCSV()">Export CSV</button>
+        </div>
+
+        <div class="table-actions">
+          <div class="filter-group">
+            <button class="btn-filter active" data-filter="all">Semua</button>
+            <button class="btn-filter" data-filter="pump">Pompa ON</button>
+            <button class="btn-filter" data-filter="littlefs">LittleFS Sync</button>
+          </div>
+          <button id="btn-export" class="btn-export">Export CSV</button>
         </div>
       </div>
 
-      <div class="sync-summary">
-        <span id="sum-realtime" class="pill pill-green">Real-time: 0</span>
-        <span id="sum-littlefs" class="pill pill-amber">LittleFS Sync: 0</span>
-        <span class="pill pill-gray">Anti-Duplikat: Aktif (device_id + seq)</span>
-      </div>
-
-      <div class="table-wrap">
+      <div class="table-scroll">
         <table>
           <thead>
             <tr>
@@ -241,17 +178,19 @@
               <th>Sumber Kirim</th>
             </tr>
           </thead>
-          <tbody id="history-body">
-            <tr><td colspan="7">Memuat riwayat data...</td></tr>
+          <tbody id="log-tbody">
+            <tr>
+              <td colspan="7" class="empty-cell">Memuat data dari server...</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </section>
-  </main>
 
-  <footer class="footer">
-    Prototipe IoT Penyemaian Tomat · D4 Teknik Telekomunikasi · Politeknik Negeri Semarang
-  </footer>
+    <footer class="footer">
+      Prototipe IoT Penyemaian Tomat &middot; D4 Teknik Telekomunikasi &middot; Politeknik Negeri Semarang
+    </footer>
+  </main>
 
   <script src="app.js"></script>
 </body>
