@@ -11,21 +11,13 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
-  <!-- Hiasan tomat di latar belakang putih (sisi kanan atas & bawah) -->
-  <div class="bg-tomato bg-tomato-tr" aria-hidden="true">
-    <svg viewBox="0 0 120 120" fill="none">
-      <circle cx="60" cy="68" r="40" fill="#EF4444" fill-opacity="0.14" />
-      <ellipse cx="47" cy="55" rx="9" ry="15" transform="rotate(-25 47 55)" fill="#FFFFFF" fill-opacity="0.35" />
-      <path d="M60 32C55 20 44 18 38 23C46 27 52 31 56 35C48 33 40 36 35 42C44 42 52 40 58 37C58 43 60 48 63 51C64 44 65 40 64 36C70 40 78 42 86 40C80 35 72 33 65 34C69 29 76 25 83 23C75 18 65 21 60 32Z" fill="#16A34A" fill-opacity="0.24" />
-      <path d="M60 31C60 22 63 15 67 12" stroke="#15803D" stroke-opacity="0.25" stroke-width="4" stroke-linecap="round" />
-    </svg>
-  </div>
+  <!-- Hiasan tomat halus di pojok kanan bawah -->
   <div class="bg-tomato bg-tomato-br" aria-hidden="true">
     <svg viewBox="0 0 120 120" fill="none">
-      <circle cx="60" cy="68" r="42" fill="#EF4444" fill-opacity="0.14" />
+      <circle cx="60" cy="68" r="42" fill="#EF4444" fill-opacity="0.13" />
       <ellipse cx="46" cy="54" rx="10" ry="16" transform="rotate(-25 46 54)" fill="#FFFFFF" fill-opacity="0.32" />
-      <path d="M60 30C55 18 44 16 38 21C46 25 52 29 56 33C48 31 40 34 35 40C44 40 52 38 58 35C58 41 60 46 63 49C64 42 65 38 64 34C70 38 78 40 86 38C80 33 72 31 65 32C69 27 76 23 83 21C75 16 65 19 60 30Z" fill="#16A34A" fill-opacity="0.24" />
-      <path d="M60 29C60 20 63 13 67 10" stroke="#15803D" stroke-opacity="0.25" stroke-width="4" stroke-linecap="round" />
+      <path d="M60 30C55 18 44 16 38 21C46 25 52 29 56 33C48 31 40 34 35 40C44 40 52 38 58 35C58 41 60 46 63 49C64 42 65 38 64 34C70 38 78 40 86 38C80 33 72 31 65 32C69 27 76 23 83 21C75 16 65 19 60 30Z" fill="#16A34A" fill-opacity="0.22" />
+      <path d="M60 29C60 20 63 13 67 10" stroke="#15803D" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round" />
     </svg>
   </div>
 
@@ -53,11 +45,11 @@
     </div>
   </header>
 
-  <!-- Layout Sidebar Kiri + Konten Kanan -->
+  <!-- Layout Sidebar Penuh di Kiri + Konten Kanan -->
   <div class="app-layout">
     <aside class="sidebar">
-      <div class="sidebar-top">
-        <div class="sidebar-label">MENU UTAMA</div>
+      <div class="sidebar-group">
+        <div class="sidebar-label">NAVIGASI</div>
         <nav class="sidebar-nav">
           <button id="btn-nav-monitoring" class="nav-btn active" data-view="monitoring">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -79,17 +71,25 @@
         </nav>
       </div>
 
-      <div class="sidebar-bottom">
-        <div class="sidebar-rule-box">
-          <div class="sidebar-info-title">Aturan Irigasi</div>
-          <p>Pompa otomatis <strong>ON</strong> jika kelembapan tanah <strong>&lt; 40%</strong>, dan <strong>OFF</strong> jika <strong>&ge; 40%</strong>.</p>
-        </div>
-
-        <div class="sidebar-info">
-          <div class="sidebar-info-title">Info Sistem</div>
-          <div class="sidebar-info-row"><span>Perangkat</span><strong>Greenhouse</strong></div>
-          <div class="sidebar-info-row"><span>Threshold</span><strong>40%</strong></div>
-          <div class="sidebar-info-row"><span>Tampil Web</span><strong>50 terbaru</strong></div>
+      <div class="sidebar-group sidebar-specs">
+        <div class="sidebar-label">PARAMETER SISTEM</div>
+        <div class="spec-list">
+          <div class="spec-item">
+            <span>Perangkat</span>
+            <strong>Greenhouse Tomat</strong>
+          </div>
+          <div class="spec-item">
+            <span>Metode Kendali</span>
+            <strong>Threshold 40%</strong>
+          </div>
+          <div class="spec-item">
+            <span>Tampilan Web</span>
+            <strong>50 Log Terbaru</strong>
+          </div>
+          <div class="spec-item">
+            <span>Memori Offline</span>
+            <strong>LittleFS</strong>
+          </div>
         </div>
       </div>
     </aside>
@@ -99,7 +99,7 @@
       <section class="status-bar">
         <div class="device-info">
           <span class="dot-live"></span>
-          <span>Perangkat: <strong>SmartGreenhouse-TE3C</strong></span>
+          <span>Perangkat: <strong>Greenhouse Tomat</strong></span>
         </div>
         <div class="status-pills">
           <span id="badge-esp" class="pill pill-wait">Memeriksa...</span>
