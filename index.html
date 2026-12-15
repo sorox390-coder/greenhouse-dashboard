@@ -11,21 +11,21 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
-  <!-- Hiasan tomat di latar belakang putih -->
-  <div class="bg-tomato bg-tomato-tl" aria-hidden="true">
+  <!-- Hiasan tomat di latar belakang putih (sisi kanan atas & bawah) -->
+  <div class="bg-tomato bg-tomato-tr" aria-hidden="true">
     <svg viewBox="0 0 120 120" fill="none">
-      <circle cx="60" cy="68" r="40" fill="#EF4444" fill-opacity="0.16" />
+      <circle cx="60" cy="68" r="40" fill="#EF4444" fill-opacity="0.14" />
       <ellipse cx="47" cy="55" rx="9" ry="15" transform="rotate(-25 47 55)" fill="#FFFFFF" fill-opacity="0.35" />
-      <path d="M60 32C55 20 44 18 38 23C46 27 52 31 56 35C48 33 40 36 35 42C44 42 52 40 58 37C58 43 60 48 63 51C64 44 65 40 64 36C70 40 78 42 86 40C80 35 72 33 65 34C69 29 76 25 83 23C75 18 65 21 60 32Z" fill="#16A34A" fill-opacity="0.26" />
-      <path d="M60 31C60 22 63 15 67 12" stroke="#15803D" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" />
+      <path d="M60 32C55 20 44 18 38 23C46 27 52 31 56 35C48 33 40 36 35 42C44 42 52 40 58 37C58 43 60 48 63 51C64 44 65 40 64 36C70 40 78 42 86 40C80 35 72 33 65 34C69 29 76 25 83 23C75 18 65 21 60 32Z" fill="#16A34A" fill-opacity="0.24" />
+      <path d="M60 31C60 22 63 15 67 12" stroke="#15803D" stroke-opacity="0.25" stroke-width="4" stroke-linecap="round" />
     </svg>
   </div>
   <div class="bg-tomato bg-tomato-br" aria-hidden="true">
     <svg viewBox="0 0 120 120" fill="none">
-      <circle cx="60" cy="68" r="42" fill="#EF4444" fill-opacity="0.15" />
+      <circle cx="60" cy="68" r="42" fill="#EF4444" fill-opacity="0.14" />
       <ellipse cx="46" cy="54" rx="10" ry="16" transform="rotate(-25 46 54)" fill="#FFFFFF" fill-opacity="0.32" />
-      <path d="M60 30C55 18 44 16 38 21C46 25 52 29 56 33C48 31 40 34 35 40C44 40 52 38 58 35C58 41 60 46 63 49C64 42 65 38 64 34C70 38 78 40 86 38C80 33 72 31 65 32C69 27 76 23 83 21C75 16 65 19 60 30Z" fill="#16A34A" fill-opacity="0.25" />
-      <path d="M60 29C60 20 63 13 67 10" stroke="#15803D" stroke-opacity="0.26" stroke-width="4" stroke-linecap="round" />
+      <path d="M60 30C55 18 44 16 38 21C46 25 52 29 56 33C48 31 40 34 35 40C44 40 52 38 58 35C58 41 60 46 63 49C64 42 65 38 64 34C70 38 78 40 86 38C80 33 72 31 65 32C69 27 76 23 83 21C75 16 65 19 60 30Z" fill="#16A34A" fill-opacity="0.24" />
+      <path d="M60 29C60 20 63 13 67 10" stroke="#15803D" stroke-opacity="0.25" stroke-width="4" stroke-linecap="round" />
     </svg>
   </div>
 
@@ -41,7 +41,7 @@
 
     <div class="topbar-inner">
       <h1>Mini Greenhouse Penyemaian Tomat</h1>
-      <p>Irigasi Otomatis <span class="accent-text">Threshold Tunggal (50%)</span> &amp; Sinkronisasi Offline-First LittleFS</p>
+      <p>Irigasi Otomatis <span class="accent-text">Threshold Tunggal (40%)</span> &amp; Sinkronisasi Offline-First LittleFS</p>
     </div>
 
     <div class="topbar-tomato topbar-tomato-right" aria-hidden="true">
@@ -56,32 +56,41 @@
   <!-- Layout Sidebar Kiri + Konten Kanan -->
   <div class="app-layout">
     <aside class="sidebar">
-      <div class="sidebar-label">MENU UTAMA</div>
-      <nav class="sidebar-nav">
-        <button id="btn-nav-monitoring" class="nav-btn active" data-view="monitoring">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 3v18h18" />
-            <path d="m19 9-5 5-4-4-3 3" />
-          </svg>
-          <span>Monitoring &amp; Grafik</span>
-        </button>
+      <div class="sidebar-top">
+        <div class="sidebar-label">MENU UTAMA</div>
+        <nav class="sidebar-nav">
+          <button id="btn-nav-monitoring" class="nav-btn active" data-view="monitoring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <path d="m19 9-5 5-4-4-3 3" />
+            </svg>
+            <span>Monitoring &amp; Grafik</span>
+          </button>
 
-        <button id="btn-nav-history" class="nav-btn" data-view="history">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h18" />
-            <path d="M3 12h18" />
-            <path d="M3 18h18" />
-          </svg>
-          <span>Riwayat Data</span>
-          <span id="nav-badge-total" class="nav-badge">0</span>
-        </button>
-      </nav>
+          <button id="btn-nav-history" class="nav-btn" data-view="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18" />
+              <path d="M3 12h18" />
+              <path d="M3 18h18" />
+            </svg>
+            <span>Riwayat Data</span>
+            <span id="nav-badge-total" class="nav-badge">0</span>
+          </button>
+        </nav>
+      </div>
 
-      <div class="sidebar-info">
-        <div class="sidebar-info-title">Info Sistem</div>
-        <div class="sidebar-info-row"><span>ID Alat</span><strong>greenhouse-01</strong></div>
-        <div class="sidebar-info-row"><span>Threshold</span><strong>50%</strong></div>
-        <div class="sidebar-info-row"><span>Tampil Web</span><strong>30 terbaru</strong></div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-rule-box">
+          <div class="sidebar-info-title">Aturan Irigasi</div>
+          <p>Pompa otomatis <strong>ON</strong> jika kelembapan tanah <strong>&lt; 40%</strong>, dan <strong>OFF</strong> jika <strong>&ge; 40%</strong>.</p>
+        </div>
+
+        <div class="sidebar-info">
+          <div class="sidebar-info-title">Info Sistem</div>
+          <div class="sidebar-info-row"><span>Perangkat</span><strong>SmartGreenhouse-TE3C</strong></div>
+          <div class="sidebar-info-row"><span>Threshold</span><strong>40%</strong></div>
+          <div class="sidebar-info-row"><span>Tampil Web</span><strong>50 terbaru</strong></div>
+        </div>
       </div>
     </aside>
 
@@ -90,7 +99,7 @@
       <section class="status-bar">
         <div class="device-info">
           <span class="dot-live"></span>
-          <span>Perangkat: <strong>greenhouse-01</strong></span>
+          <span>Perangkat: <strong>SmartGreenhouse-TE3C</strong></span>
         </div>
         <div class="status-pills">
           <span id="badge-esp" class="pill pill-wait">Memeriksa...</span>
@@ -104,7 +113,7 @@
           <article class="kpi-card kpi-soil">
             <span class="kpi-label">KELEMBAPAN MEDIA</span>
             <strong id="val-soil" class="kpi-value text-green">-- %</strong>
-            <span id="desc-soil" class="kpi-sub">Batas pompa aktif: &lt; 50%</span>
+            <span id="desc-soil" class="kpi-sub">Batas pompa aktif: &lt; 40%</span>
           </article>
 
           <article class="kpi-card kpi-temp">
@@ -136,8 +145,8 @@
           <div class="card chart-card">
             <div class="card-head">
               <div>
-                <h2>Grafik Kelembapan Tanah (30 Data Terakhir)</h2>
-                <p class="card-sub">Garis putus-putus merah menunjukkan batas threshold pompa aktif (50%)</p>
+                <h2>Grafik Kelembapan Tanah (50 Data Terakhir)</h2>
+                <p class="card-sub">Garis putus-putus merah menunjukkan batas threshold pompa aktif (40%)</p>
               </div>
               <span class="legend-chip chip-green">Kelembapan Tanah (%)</span>
             </div>
@@ -146,31 +155,29 @@
             </div>
           </div>
 
-          <div class="charts-two-col">
-            <div class="card chart-card">
-              <div class="card-head">
-                <div>
-                  <h2>Grafik Suhu Udara (30 Data Terakhir)</h2>
-                  <p class="card-sub">Pembacaan sensor DHT22 (°C)</p>
-                </div>
-                <span class="legend-chip chip-orange">Suhu (°C)</span>
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h2>Grafik Suhu Udara (50 Data Terakhir)</h2>
+                <p class="card-sub">Pembacaan sensor DHT22 (°C)</p>
               </div>
-              <div class="chart-wrap chart-wrap-sm">
-                <canvas id="tempChart"></canvas>
-              </div>
+              <span class="legend-chip chip-orange">Suhu (°C)</span>
             </div>
+            <div class="chart-wrap">
+              <canvas id="tempChart"></canvas>
+            </div>
+          </div>
 
-            <div class="card chart-card">
-              <div class="card-head">
-                <div>
-                  <h2>Grafik Kelembapan Udara (30 Data Terakhir)</h2>
-                  <p class="card-sub">Pembacaan sensor DHT22 (%)</p>
-                </div>
-                <span class="legend-chip chip-blue">Udara (%)</span>
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h2>Grafik Kelembapan Udara (50 Data Terakhir)</h2>
+                <p class="card-sub">Pembacaan sensor DHT22 (%)</p>
               </div>
-              <div class="chart-wrap chart-wrap-sm">
-                <canvas id="humChart"></canvas>
-              </div>
+              <span class="legend-chip chip-blue">Udara (%)</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="humChart"></canvas>
             </div>
           </div>
         </div>
@@ -180,14 +187,9 @@
       <section id="view-history" class="view-section">
         <div class="card table-card">
           <div class="table-head">
-            <div>
+            <div class="table-head-text">
               <h2>Riwayat Penyiraman &amp; Sinkronisasi Data</h2>
-              <p class="card-sub">Menampilkan 30 rekaman terbaru di web. Seluruh data hari sebelumnya tersimpan aman di server dan dapat diunduh penuh lewat Export CSV.</p>
-              <div class="summary-pills">
-                <span id="count-realtime" class="pill pill-green">Real-time: 0</span>
-                <span id="count-littlefs" class="pill pill-amber">LittleFS Sync: 0</span>
-                <span class="pill pill-neutral">Anti-Duplikat: Aktif (device_id + seq)</span>
-              </div>
+              <p class="card-sub">Menampilkan 50 rekaman terbaru di web. Seluruh data sebelumnya tersimpan aman di server dan bisa diunduh penuh lewat Export CSV.</p>
             </div>
 
             <div class="table-actions">
@@ -198,6 +200,12 @@
               </div>
               <button id="btn-export" class="btn-export">Export CSV</button>
             </div>
+          </div>
+
+          <div class="summary-pills">
+            <span id="count-realtime" class="pill pill-green">Real-time: 0</span>
+            <span id="count-littlefs" class="pill pill-amber">LittleFS Sync: 0</span>
+            <span class="pill pill-neutral">Anti-Duplikat: Aktif (device_id + seq)</span>
           </div>
 
           <div class="table-scroll">
