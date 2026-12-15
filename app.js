@@ -37,6 +37,25 @@ function formatDateTime(isoStr) {
   });
 }
 
+function switchView(viewName) {
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === viewName);
+  });
+
+  document.getElementById("view-monitoring").classList.toggle("active", viewName === "monitoring");
+  document.getElementById("view-history").classList.toggle("active", viewName === "history");
+
+  if (viewName === "monitoring") {
+    if (soilChart) soilChart.resize();
+    if (tempChart) tempChart.resize();
+    if (humChart) humChart.resize();
+  }
+}
+
+document.querySelectorAll(".nav-btn").forEach((btn) => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
 function renderCharts(rows) {
   const ordered = [...rows].reverse();
   const labels = ordered.map((r) => formatTimeOnly(r.recorded_at).slice(0, 5));
@@ -210,6 +229,7 @@ async function fetchDashboard() {
     const realtimeCount = rows.length - syncCount;
 
     document.getElementById("val-total").textContent = totalAll;
+    document.getElementById("nav-badge-total").textContent = totalAll;
     document.getElementById("desc-total").textContent = `${syncCount} pulihan LittleFS (30 log terbaru)`;
     document.getElementById("count-realtime").textContent = `Real-time: ${realtimeCount}`;
     document.getElementById("count-littlefs").textContent = `LittleFS Sync: ${syncCount}`;
