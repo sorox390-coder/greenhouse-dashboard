@@ -62,7 +62,7 @@ function renderCharts(rows) {
   const soilData = ordered.map((r) => Number(r.soil_moisture));
   const tempData = ordered.map((r) => Number(r.air_temp));
   const humData = ordered.map((r) => Number(r.air_humidity));
-  const thresholdLine = ordered.map(() => 50);
+  const thresholdLine = ordered.map(() => 40);
 
   if (soilChart) soilChart.destroy();
   if (tempChart) tempChart.destroy();
@@ -86,7 +86,7 @@ function renderCharts(rows) {
           borderWidth: 2.5
         },
         {
-          label: "Batas Threshold (50%)",
+          label: "Batas Threshold (40%)",
           data: thresholdLine,
           borderColor: "#ef4444",
           borderDash: [6, 6],
@@ -209,7 +209,7 @@ function renderTable() {
 async function fetchDashboard() {
   try {
     const [dataRes, countRes] = await Promise.all([
-      fetch(`${SUPABASE_URL}/rest/v1/sensor_logs?select=*&order=seq_number.desc&limit=30`, {
+      fetch(`${SUPABASE_URL}/rest/v1/sensor_logs?select=*&order=seq_number.desc&limit=50`, {
         headers: headersSupabase
       }),
       fetch(`${SUPABASE_URL}/rest/v1/sensor_logs?select=id&limit=1`, {
@@ -230,7 +230,7 @@ async function fetchDashboard() {
 
     document.getElementById("val-total").textContent = totalAll;
     document.getElementById("nav-badge-total").textContent = totalAll;
-    document.getElementById("desc-total").textContent = `${syncCount} pulihan LittleFS (30 log terbaru)`;
+    document.getElementById("desc-total").textContent = `${syncCount} pulihan LittleFS (50 log terbaru)`;
     document.getElementById("count-realtime").textContent = `Real-time: ${realtimeCount}`;
     document.getElementById("count-littlefs").textContent = `LittleFS Sync: ${syncCount}`;
 
@@ -246,7 +246,7 @@ async function fetchDashboard() {
 
       document.getElementById("val-soil").textContent = `${soil.toFixed(1)} %`;
       document.getElementById("desc-soil").textContent =
-        soil < 50 ? "Kondisi Kering (< 50% · Pompa Aktif)" : "Kondisi Lembap / Cukup (>= 50%)";
+        soil < 40 ? "Kondisi Kering (< 40% · Pompa Aktif)" : "Kondisi Lembap / Cukup (>= 40%)";
       document.getElementById("val-temp").textContent = `${temp.toFixed(1)} °C`;
       document.getElementById("val-hum").textContent = `${hum.toFixed(1)} %`;
 
