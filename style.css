@@ -5,9 +5,11 @@
   --text: #0f172a;
   --muted: #64748b;
   --green: #16a34a;
+  --green-soft: #dcfce7;
   --orange: #ea580c;
   --blue: #0284c7;
   --red: #dc2626;
+  --red-soft: #fee2e2;
   --navy: #0f172a;
 }
 
@@ -22,34 +24,225 @@ body {
   background-color: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  position: relative;
   overflow-x: hidden;
 }
 
-/* Hiasan tomat halus di pojok kanan bawah */
+/* =========================================
+   HALAMAN AWAL / COVER (MERAH-HIJAU TOMAT)
+   ========================================= */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 50%, #fef2f2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+}
+
+.welcome-screen.hidden {
+  opacity: 0;
+  transform: translateY(-16px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-tomato {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  pointer-events: none;
+}
+
+.cover-tomato-1 {
+  top: 28px;
+  left: 34px;
+}
+
+.cover-tomato-2 {
+  bottom: 28px;
+  right: 34px;
+}
+
+.welcome-card {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 5px solid #ef4444;
+  border-bottom: 5px solid #16a34a;
+  border-radius: 24px;
+  padding: 36px 40px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.welcome-visual {
+  background: linear-gradient(180deg, #f0fdf4 0%, #fef2f2 100%);
+  border: 1px solid #dcfce7;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-visual svg {
+  width: 100%;
+  max-width: 195px;
+  height: auto;
+}
+
+.welcome-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.w-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.w-badge-green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.w-badge-red {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.welcome-content h1 {
+  font-size: 1.95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.welcome-content h1 span {
+  color: #dc2626;
+}
+
+.welcome-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+.welcome-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.wh-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+.wh-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.wh-green { background: #16a34a; }
+.wh-red { background: #ef4444; }
+
+.btn-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 14px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-enter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(22, 163, 74, 0.35);
+}
+
+.btn-enter svg {
+  width: 19px;
+  height: 19px;
+}
+
+.welcome-footer {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* =========================================
+   DASHBOARD UTAMA
+   ========================================= */
+.dashboard-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
 .bg-tomato {
   position: fixed;
-  width: 130px;
-  height: 130px;
+  width: 135px;
+  height: 135px;
   pointer-events: none;
   z-index: 0;
 }
 
-.bg-tomato-br {
-  bottom: 20px;
-  right: 20px;
+.bg-tomato-tr {
+  top: 98px;
+  right: 18px;
 }
 
-/* Header */
+.bg-tomato-br {
+  bottom: 18px;
+  right: 18px;
+}
+
+/* Header dengan aksen merah & hijau */
 .topbar {
   position: relative;
   z-index: 2;
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   color: #ffffff;
   padding: 18px 64px;
-  border-bottom: 3px solid #ef4444;
+  border-bottom: 4px solid;
+  border-image: linear-gradient(90deg, #16a34a 0%, #ef4444 50%, #16a34a 100%) 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,8 +261,13 @@ body {
   color: #cbd5e1;
 }
 
-.accent-text {
+.accent-red {
   color: #f87171;
+  font-weight: 700;
+}
+
+.accent-green {
+  color: #4ade80;
   font-weight: 700;
 }
 
@@ -77,9 +275,8 @@ body {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
-  opacity: 0.92;
+  width: 34px;
+  height: 34px;
 }
 
 .topbar-tomato-left { left: 22px; }
@@ -103,7 +300,7 @@ body {
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
 .sidebar-group {
@@ -151,13 +348,27 @@ body {
 }
 
 .nav-btn:hover {
-  background: #f1f5f9;
-  color: var(--text);
+  background: #f0fdf4;
+  color: #166534;
 }
 
 .nav-btn.active {
-  background: var(--navy);
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+}
+
+.nav-btn-home {
+  margin-top: 4px;
+  border-top: 1px dashed #e2e8f0;
+  border-radius: 0 0 10px 10px;
+  padding-top: 12px;
+  color: #dc2626;
+}
+
+.nav-btn-home:hover {
+  background: #fef2f2;
+  color: #b91c1c;
 }
 
 .nav-badge {
@@ -166,18 +377,18 @@ body {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 .nav-btn.active .nav-badge {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
 
 .sidebar-specs {
   border-top: 1px solid var(--border);
-  padding-top: 20px;
+  padding-top: 18px;
 }
 
 .spec-list {
@@ -211,6 +422,17 @@ body {
   font-weight: 700;
 }
 
+.sidebar-tomato-footer {
+  margin-top: auto;
+  padding: 10px 8px 0;
+  opacity: 0.85;
+}
+
+.sidebar-tomato-footer svg {
+  width: 100%;
+  height: 38px;
+}
+
 /* Main Content */
 .main-content {
   padding: 22px 26px 32px;
@@ -234,6 +456,7 @@ body {
 .status-bar {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-left: 4px solid #16a34a;
   border-radius: 14px;
   padding: 12px 18px;
   display: flex;
@@ -442,7 +665,7 @@ body {
 
 .btn-export {
   border: none;
-  background: var(--navy);
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
   color: #ffffff;
   padding: 8px 14px;
   border-radius: 10px;
@@ -453,7 +676,7 @@ body {
 }
 
 .btn-export:hover {
-  background: #1e293b;
+  opacity: 0.92;
 }
 
 .table-scroll {
@@ -524,6 +747,18 @@ tbody tr:hover {
 }
 
 @media (max-width: 860px) {
+  .welcome-card {
+    grid-template-columns: 1fr;
+    padding: 26px 22px;
+    text-align: center;
+  }
+  .welcome-badges,
+  .welcome-highlights {
+    justify-content: center;
+  }
+  .welcome-content h1 {
+    font-size: 1.55rem;
+  }
   .app-layout {
     grid-template-columns: 1fr;
   }
@@ -534,13 +769,23 @@ tbody tr:hover {
   }
   .sidebar-nav {
     flex-direction: row;
+    flex-wrap: wrap;
   }
   .sidebar-specs,
-  .sidebar-label {
+  .sidebar-label,
+  .sidebar-tomato-footer {
     display: none;
   }
   .nav-btn {
+    width: auto;
+    flex: 1;
     justify-content: center;
+  }
+  .nav-btn-home {
+    margin-top: 0;
+    border-top: none;
+    padding-top: 11px;
+    border-radius: 10px;
   }
   .main-content {
     padding: 16px;
@@ -552,4 +797,5 @@ tbody tr:hover {
   .topbar-inner h1 { font-size: 1.15rem; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bg-tomato { width: 90px; height: 90px; }
+  .cover-tomato { width: 110px; height: 110px; }
 }
