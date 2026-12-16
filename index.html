@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini Greenhouse Tomat - Monitoring IoT</title>
+  <title>Greenhouse Penyemaian Tomat - Monitoring IoT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -31,23 +31,18 @@
 
     <div class="welcome-card">
       <div class="welcome-visual" aria-hidden="true">
-        <!-- Ilustrasi Mini Greenhouse & Bibit Tomat -->
+        <!-- Ilustrasi Greenhouse & Bibit Tomat -->
         <svg viewBox="0 0 220 170" fill="none">
-          <!-- Rangka Rumah Kaca -->
           <path d="M30 75L110 22L190 75V148C190 152.418 186.418 156 182 156H38C33.5817 156 30 152.418 30 148V75Z" fill="#F0FDF4" stroke="#16A34A" stroke-width="4" stroke-linejoin="round" />
           <path d="M110 22V156" stroke="#BBF7D0" stroke-width="2.5" />
           <path d="M30 75H190" stroke="#86EFAC" stroke-width="2.5" />
-          <!-- Media Tanam -->
           <rect x="48" y="130" width="124" height="16" rx="8" fill="#78350F" fill-opacity="0.85" />
-          <!-- Batang & Daun Tomat -->
           <path d="M110 130V76" stroke="#15803D" stroke-width="4.5" stroke-linecap="round" />
           <path d="M110 105C94 105 84 95 84 85C96 85 106 93 110 105Z" fill="#22C55E" />
           <path d="M110 95C126 95 136 85 136 75C124 75 114 83 110 95Z" fill="#16A34A" />
-          <!-- 2 Buah Tomat Merah -->
           <circle cx="92" cy="112" r="12" fill="#EF4444" />
           <circle cx="88" cy="108" r="3" fill="#FCA5A5" />
           <path d="M92 100L88 96M92 100L96 96M92 100V95" stroke="#15803D" stroke-width="2" stroke-linecap="round" />
-
           <circle cx="128" cy="108" r="13" fill="#DC2626" />
           <circle cx="124" cy="104" r="3" fill="#FCA5A5" />
           <path d="M128 95L124 91M128 95L132 91M128 95V90" stroke="#15803D" stroke-width="2" stroke-linecap="round" />
@@ -60,7 +55,7 @@
           <span class="w-badge w-badge-red">Penyemaian Tomat</span>
         </div>
 
-        <h1>Mini Greenhouse<br /><span>Penyemaian Bibit Tomat</span></h1>
+        <h1>Greenhouse<br /><span>Penyemaian Tomat</span></h1>
 
         <p class="welcome-desc">
           Sistem pemantauan kelembapan media, suhu, dan kelembapan udara secara <strong>real-time</strong> dengan irigasi otomatis metode <strong>Threshold Tunggal (40%)</strong> serta penyimpanan cadangan <strong>Offline-First LittleFS</strong>.
@@ -125,7 +120,7 @@
       </div>
 
       <div class="topbar-inner">
-        <h1>Mini Greenhouse Penyemaian Tomat</h1>
+        <h1>Greenhouse Penyemaian Tomat</h1>
         <p>Irigasi Otomatis <span class="accent-red">Threshold Tunggal (40%)</span> &amp; <span class="accent-green">Sinkronisasi Offline-First LittleFS</span></p>
       </div>
 
@@ -232,13 +227,13 @@
             <article class="kpi-card kpi-temp">
               <span class="kpi-label">SUHU UDARA (DHT22)</span>
               <strong id="val-temp" class="kpi-value text-orange">-- °C</strong>
-              <span class="kpi-sub">Suhu di dalam greenhouse</span>
+              <span id="desc-temp" class="kpi-sub">Suhu di dalam greenhouse</span>
             </article>
 
             <article class="kpi-card kpi-hum">
               <span class="kpi-label">KELEMBAPAN UDARA</span>
               <strong id="val-hum" class="kpi-value text-blue">-- %</strong>
-              <span class="kpi-sub">Kelembapan udara greenhouse</span>
+              <span id="desc-hum" class="kpi-sub">Kelembapan udara greenhouse</span>
             </article>
 
             <article class="kpi-card kpi-pump">
@@ -257,10 +252,7 @@
           <div class="charts-section">
             <div class="card chart-card">
               <div class="card-head">
-                <div>
-                  <h2>Grafik Kelembapan Tanah (50 Data Terakhir)</h2>
-                  <p class="card-sub">Garis putus-putus merah menunjukkan batas threshold pompa aktif (40%)</p>
-                </div>
+                <h2>Grafik Kelembapan Tanah (50 Data Terakhir)</h2>
                 <span class="legend-chip chip-green">Kelembapan Tanah (%)</span>
               </div>
               <div class="chart-wrap">
@@ -270,10 +262,7 @@
 
             <div class="card chart-card">
               <div class="card-head">
-                <div>
-                  <h2>Grafik Suhu Udara (50 Data Terakhir)</h2>
-                  <p class="card-sub">Pembacaan sensor DHT22 (°C)</p>
-                </div>
+                <h2>Grafik Suhu Udara (50 Data Terakhir)</h2>
                 <span class="legend-chip chip-orange">Suhu (°C)</span>
               </div>
               <div class="chart-wrap">
@@ -283,10 +272,7 @@
 
             <div class="card chart-card">
               <div class="card-head">
-                <div>
-                  <h2>Grafik Kelembapan Udara (50 Data Terakhir)</h2>
-                  <p class="card-sub">Pembacaan sensor DHT22 (%)</p>
-                </div>
+                <h2>Grafik Kelembapan Udara (50 Data Terakhir)</h2>
                 <span class="legend-chip chip-blue">Udara (%)</span>
               </div>
               <div class="chart-wrap">
