@@ -51,19 +51,35 @@ body {
 
 .cover-tomato {
   position: absolute;
-  width: 170px;
-  height: 170px;
   pointer-events: none;
 }
 
-.cover-tomato-1 {
-  top: 28px;
-  left: 34px;
+.cover-tomato-tl {
+  top: 24px;
+  left: 30px;
+  width: 175px;
+  height: 175px;
 }
 
-.cover-tomato-2 {
+.cover-tomato-tr {
+  top: 28px;
+  right: 36px;
+  width: 135px;
+  height: 135px;
+}
+
+.cover-tomato-bl {
   bottom: 28px;
-  right: 34px;
+  left: 36px;
+  width: 135px;
+  height: 135px;
+}
+
+.cover-tomato-br {
+  bottom: 24px;
+  right: 30px;
+  width: 175px;
+  height: 175px;
 }
 
 .welcome-card {
@@ -82,6 +98,15 @@ body {
   grid-template-columns: 230px minmax(0, 1fr);
   gap: 32px;
   align-items: center;
+}
+
+.card-corner-tomato {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
 }
 
 .welcome-visual {
@@ -201,9 +226,9 @@ body {
 
 .welcome-footer {
   margin-top: 18px;
-  font-size: 0.78rem;
-  color: #64748b;
-  font-weight: 600;
+  font-size: 0.82rem;
+  color: #475569;
+  font-weight: 700;
 }
 
 /* =========================================
@@ -218,20 +243,29 @@ body {
 
 .bg-tomato {
   position: fixed;
-  width: 135px;
-  height: 135px;
   pointer-events: none;
   z-index: 0;
 }
 
 .bg-tomato-tr {
-  top: 98px;
-  right: 18px;
+  top: 96px;
+  right: 16px;
+  width: 145px;
+  height: 145px;
+}
+
+.bg-tomato-mid {
+  top: 46%;
+  right: 22px;
+  width: 115px;
+  height: 115px;
 }
 
 .bg-tomato-br {
-  bottom: 18px;
-  right: 18px;
+  bottom: 16px;
+  right: 16px;
+  width: 145px;
+  height: 145px;
 }
 
 /* Header dengan aksen merah & hijau */
@@ -424,13 +458,12 @@ body {
 
 .sidebar-tomato-footer {
   margin-top: auto;
-  padding: 10px 8px 0;
-  opacity: 0.85;
+  padding: 12px 6px 0;
 }
 
 .sidebar-tomato-footer svg {
   width: 100%;
-  height: 38px;
+  height: 62px;
 }
 
 /* Main Content */
@@ -572,7 +605,7 @@ body {
 
 .card-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
@@ -735,8 +768,9 @@ tbody tr:hover {
 
 .footer {
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--muted);
+  font-weight: 600;
   padding-top: 4px;
 }
 
@@ -751,6 +785,9 @@ tbody tr:hover {
     grid-template-columns: 1fr;
     padding: 26px 22px;
     text-align: center;
+  }
+  .card-corner-tomato {
+    display: none;
   }
   .welcome-badges,
   .welcome-highlights {
@@ -797,5 +834,8 @@ tbody tr:hover {
   .topbar-inner h1 { font-size: 1.15rem; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bg-tomato { width: 90px; height: 90px; }
-  .cover-tomato { width: 110px; height: 110px; }
+  .cover-tomato-tl,
+  .cover-tomato-br { width: 100px; height: 100px; }
+  .cover-tomato-tr,
+  .cover-tomato-bl { display: none; }
 }
