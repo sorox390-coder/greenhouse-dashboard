@@ -12,6 +12,24 @@ const headersSupabase = {
   Authorization: `Bearer ${SUPABASE_KEY}`
 };
 
+// Kontrol Halaman Awal (Cover)
+const welcomeScreen = document.getElementById("welcome-screen");
+const btnEnter = document.getElementById("btn-enter-dashboard");
+const btnBackWelcome = document.getElementById("btn-back-welcome");
+
+btnEnter.addEventListener("click", () => {
+  welcomeScreen.classList.add("hidden");
+  setTimeout(() => {
+    if (soilChart) soilChart.resize();
+    if (tempChart) tempChart.resize();
+    if (humChart) humChart.resize();
+  }, 360);
+});
+
+btnBackWelcome.addEventListener("click", () => {
+  welcomeScreen.classList.remove("hidden");
+});
+
 function formatTimeOnly(isoStr) {
   if (!isoStr) return "-";
   const d = new Date(isoStr);
@@ -38,7 +56,7 @@ function formatDateTime(isoStr) {
 }
 
 function switchView(viewName) {
-  document.querySelectorAll(".nav-btn").forEach((btn) => {
+  document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === viewName);
   });
 
@@ -52,7 +70,7 @@ function switchView(viewName) {
   }
 }
 
-document.querySelectorAll(".nav-btn").forEach((btn) => {
+document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
   btn.addEventListener("click", () => switchView(btn.dataset.view));
 });
 
