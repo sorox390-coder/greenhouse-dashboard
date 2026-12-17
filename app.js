@@ -86,7 +86,8 @@ function renderCharts(rows) {
   if (tempChart) tempChart.destroy();
   if (humChart) humChart.destroy();
 
-  const commonGrid = { color: "rgba(148, 163, 184, 0.16)" };
+  const redGrid = { color: "rgba(185, 28, 28, 0.12)" };
+  const tickStyle = { color: "#881337", font: { weight: "600", size: 11 } };
 
   soilChart = new Chart(document.getElementById("soilChart"), {
     type: "line",
@@ -96,20 +97,21 @@ function renderCharts(rows) {
         {
           label: "Kelembapan Tanah (%)",
           data: soilData,
-          borderColor: "#16a34a",
-          backgroundColor: "rgba(22, 163, 74, 0.12)",
+          borderColor: "#15803d",
+          backgroundColor: "rgba(21, 128, 61, 0.14)",
           fill: true,
-          tension: 0.3,
+          tension: 0.25,
           pointRadius: 3,
+          pointBackgroundColor: "#15803d",
           borderWidth: 2.5
         },
         {
           label: "Batas Threshold (40%)",
           data: thresholdLine,
-          borderColor: "#ef4444",
-          borderDash: [6, 6],
+          borderColor: "#b91c1c",
+          borderDash: [6, 5],
           pointRadius: 0,
-          borderWidth: 1.8,
+          borderWidth: 2,
           fill: false
         }
       ]
@@ -118,10 +120,15 @@ function renderCharts(rows) {
       responsive: true,
       maintainAspectRatio: false,
       animation: false,
-      plugins: { legend: { position: "top" } },
+      plugins: {
+        legend: {
+          position: "top",
+          labels: { color: "#881337", font: { weight: "700", size: 11 } }
+        }
+      },
       scales: {
-        y: { min: 0, max: 100, grid: commonGrid },
-        x: { grid: { display: false } }
+        y: { min: 0, max: 100, grid: redGrid, ticks: tickStyle },
+        x: { grid: { display: false }, ticks: tickStyle }
       }
     }
   });
@@ -134,11 +141,12 @@ function renderCharts(rows) {
         {
           label: "Suhu Udara (°C)",
           data: tempData,
-          borderColor: "#ea580c",
-          backgroundColor: "rgba(234, 88, 12, 0.12)",
+          borderColor: "#c2410c",
+          backgroundColor: "rgba(194, 65, 12, 0.14)",
           fill: true,
-          tension: 0.3,
+          tension: 0.25,
           pointRadius: 3,
+          pointBackgroundColor: "#c2410c",
           borderWidth: 2.5
         }
       ]
@@ -149,8 +157,8 @@ function renderCharts(rows) {
       animation: false,
       plugins: { legend: { display: false } },
       scales: {
-        y: { suggestedMin: 20, suggestedMax: 40, grid: commonGrid },
-        x: { grid: { display: false } }
+        y: { suggestedMin: 20, suggestedMax: 40, grid: redGrid, ticks: tickStyle },
+        x: { grid: { display: false }, ticks: tickStyle }
       }
     }
   });
@@ -163,11 +171,12 @@ function renderCharts(rows) {
         {
           label: "Kelembapan Udara (%)",
           data: humData,
-          borderColor: "#0284c7",
-          backgroundColor: "rgba(2, 132, 199, 0.12)",
+          borderColor: "#0369a1",
+          backgroundColor: "rgba(3, 105, 161, 0.14)",
           fill: true,
-          tension: 0.3,
+          tension: 0.25,
           pointRadius: 3,
+          pointBackgroundColor: "#0369a1",
           borderWidth: 2.5
         }
       ]
@@ -178,8 +187,8 @@ function renderCharts(rows) {
       animation: false,
       plugins: { legend: { display: false } },
       scales: {
-        y: { min: 0, max: 100, grid: commonGrid },
-        x: { grid: { display: false } }
+        y: { min: 0, max: 100, grid: redGrid, ticks: tickStyle },
+        x: { grid: { display: false }, ticks: tickStyle }
       }
     }
   });
@@ -263,10 +272,15 @@ async function fetchDashboard() {
       const hum = Number(latest.air_humidity);
 
       document.getElementById("val-soil").textContent = `${soil.toFixed(1)} %`;
+      document.getElementById("chart-stat-soil").textContent = `${soil.toFixed(1)} %`;
       document.getElementById("desc-soil").textContent =
         soil < 40 ? "Kondisi Kering (< 40% · Pompa Aktif)" : "Kondisi Lembap / Cukup (>= 40%)";
+
       document.getElementById("val-temp").textContent = `${temp.toFixed(1)} °C`;
+      document.getElementById("chart-stat-temp").textContent = `${temp.toFixed(1)} °C`;
+
       document.getElementById("val-hum").textContent = `${hum.toFixed(1)} %`;
+      document.getElementById("chart-stat-hum").textContent = `${hum.toFixed(1)} %`;
 
       const pumpEl = document.getElementById("val-pump");
       pumpEl.textContent = latest.pump_status ? "ON" : "OFF";
